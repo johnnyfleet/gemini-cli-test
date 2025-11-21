@@ -23,12 +23,16 @@
           pkgs.tailwindcss
           direnv
           nix-direnv
+          pkgs.dotenv
         ];
         
         shellHook = ''
           echo "Entering development shell..."
           export VENV_DIR="./.venv"
           export PATH="$VENV_DIR/bin:$PATH"
+          if [ -f .env ]; then
+            source .env
+          fi
           if [ -n "$TRELLO_API_KEY" ]; then
             export TRELLO_API_KEY=$TRELLO_API_KEY
           fi
