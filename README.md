@@ -92,9 +92,8 @@ cd ..
 Open a new terminal, navigate to the project's root directory, and ensure your `direnv` environment is loaded. Then, start the FastAPI backend:
 
 ```bash
-cd backend
-source ../.venv/bin/activate # Activate the Python virtual environment
-uvicorn main:app --reload
+source .venv/bin/activate # Activate the Python virtual environment
+uvicorn backend.main:app --reload
 ```
 The backend API will be available at `http://localhost:8000`.
 
