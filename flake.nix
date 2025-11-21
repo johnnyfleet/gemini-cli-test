@@ -15,15 +15,17 @@
     {
       devShells.${system}.default = pkgs.mkShell {
         buildInputs = with pkgs; [
-          python311
-          (python311.pkgs.pip)
-          (python311.pkgs.venvShellHook)
+          python312
+          (python312.pkgs.pip)
+          (python312.pkgs.venvShellHook)
           pkgs.nodejs_20
           pkgs.nodePackages.npm
           pkgs.tailwindcss
           direnv
           nix-direnv
-          pkgs.dotenv
+          python312Packages.python-dotenv
+          python312Packages.pytest
+          python312Packages.uvicorn
         ];
         
         shellHook = ''
